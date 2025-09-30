@@ -1,0 +1,147 @@
+// Colors
+// Primary
+$purple50: hsl(260, 100%, 95%);
+$purple300: hsl(264, 82%, 80%);
+$purple500: hsl(263, 55%, 52%);
+
+// Neutral
+$white: hsl(0, 0%, 100%);
+$grey100: hsl(214, 17%, 92%);
+$grey200: hsl(0, 0%, 81%);
+$grey400: hsl(224, 10%, 45%);
+$grey500: hsl(217, 19%, 35%);
+$darkBlue: hsl(219, 29%, 14%);
+$black: hsl(0, 0%, 7%);
+
+// fonts
+.bsc-medium {
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.bsc-semibold {
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 4rem clamp(2rem, 2vw, 2.25rem);
+  background-color: $grey100;
+  font-size: 13px;
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-style: normal;
+  font-weight: 500;
+}
+
+// Mobile styles
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.card--purple {
+  background-color: $purple500;
+  color: $purple50;
+
+  & .avatar {
+    border: 2px solid $purple300;
+  }
+}
+
+.card--grey {
+  background-color: $grey500;
+  color: $grey100;
+
+  & img {
+    border: 2px solid $purple300;
+  }
+}
+
+.card--white {
+  background-color: $white;
+  color: $black;
+
+  & img {
+    border: 2px solid $purple300;
+  }
+
+  h3,
+  blockquote {
+    color: $grey500;
+  }
+}
+.card--darkblue {
+  background-color: $darkBlue;
+  color: $purple50;
+
+  & img {
+    border: solid 2px $purple500;
+  }
+}
+
+article {
+  border-radius: 10px;
+  padding: 2rem;
+  line-height: 1.3;
+
+  h3 {
+    font-size: 1.4rem;
+    margin: 1rem 0;
+  }
+  blockquote {
+    font-size: 1rem;
+  }
+  .name {
+    font-size: 1.1rem;
+    line-height: 1.3;
+  }
+  .cred {
+    color: $grey400;
+  }
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  & .avatar {
+    border-radius: 100px;
+  }
+}
+
+// desktop styles
+@media screen and (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1300px;
+    max-height: 1500px;
+  }
+
+  .card--purple {
+    grid-column: 1 / span 2;
+  }
+
+  .card--grey {
+    grid-column: 3;
+  }
+  .card--kira {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+  }
+
+  .card--darkblue {
+    grid-column: 2 / span 2;
+  }
+}
